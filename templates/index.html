@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Приёмная комиссия ООО «Дискавери Лабс»</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="chat">
+        <div class="header">Приёмная комиссия ООО «Дискавери Лабс»</div>
+        <div class="messages" id="messages">
+            <div class="msg bot">Здравствуйте! Это учебная демонстрация приёмной комиссии. Задайте вопрос о поступлении, обучении или работе приёмной комиссии.</div>
+        </div>
+        <form class="input" id="form">
+            <input type="text" id="text" placeholder="Введите сообщение..." autocomplete="off">
+            <button type="submit">Отправить</button>
+        </form>
+    </div>
+
+    <script>
+        const messages = document.getElementById("messages");
+        const form = document.getElementById("form");
+        const text = document.getElementById("text");
+
+        function addMessage(content, who) {
+            const div = document.createElement("div");
+            div.className = "msg " + who;
+            div.textContent = content;
+            messages.appendChild(div);
+            messages.scrollTop = messages.scrollHeight;
+        }
+
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const message = text.value.trim();
+            if (!message) return;
+            addMessage(message, "user");
+            text.value = "";
+
+            const res = await fetch("/chat", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({message})
+            });
+            const data = await res.json();
+            addMessage(data.reply, "bot");
+        });
+    </script>
+</body>
+</html>
