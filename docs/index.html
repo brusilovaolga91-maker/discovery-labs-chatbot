@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Приёмная комиссия ООО «Дискавери Лабс»</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div class="chat">
+        <div class="header">Приёмная комиссия ООО «Дискавери Лабс»</div>
+        <div class="messages" id="messages" role="log">
+            <div class="msg bot">Здравствуйте! Это учебная демонстрация приёмной комиссии. Задайте вопрос о поступлении, обучении или работе приёмной комиссии.</div>
+        </div>
+        <form class="input" id="form">
+            <input disabled aria-label="?????????" type="text" id="text" placeholder="Введите сообщение..." autocomplete="off">
+            <button type="submit" disabled>Отправить</button>
+        </form>
+    </div>
+
+    <div id="chat-status" role="status">??? ????????????</div>
+    <script defer src="https://cdn.jsdelivr.net/pyodide/v0.29.4/full/pyodide.js"></script>
+    <script defer src="./chat.js"></script>
+</body>
+</html>
